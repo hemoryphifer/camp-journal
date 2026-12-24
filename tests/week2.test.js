@@ -161,3 +161,42 @@ test('saving a new note does not discard an open edit', async () => {
   await saveNote('second', '14');
   assert.equal(await editBox('Note').inputValue(), 'half typed');
 });
+
+const raw = () => page.evaluate(() => new Promise((resolve) => {
+  indexedDB.open('camp-journal').onsuccess = (event) => {
+    const all = event.target.result.transaction('notes').objectStore('notes').getAll();
+    all.onsuccess = () => resolve(all.result.map((n) => Object.keys(n).sort()));
+  };
+}));
+const answer = (yes) => page.once('dialog', (d) => (yes ? d.accept() : d.dismiss()));
+
+test('a confirmed delete erases the content and stays gone', async () => {
+  await tap('#start');
+  await addPhoto();
+  await saveNote('level', '14');
+  answer(true);
+  await click('Delete');
+  await open();
+  assert.equal(await page.locator('#notes li').count(), 0);
+  assert.deepEqual(await raw(), [['createdAt', 'deletedAt', 'id', 'tripId']]);
+});
+
+test('a cancelled delete keeps the note', async () => {
+  await tap('#start');
+  await saveNote('level', '14');
+  const before = await notes();
+  answer(false);
+  await click('Delete');
+  assert.deepEqual(await notes(), before);
+});
+
+test('a failed delete leaves the note unchanged and says so', async () => {
+  await tap('#start');
+  await saveNote('level', '14');
+  const before = await notes();
+  await page.evaluate(() => { IDBObjectStore.prototype.put = () => { throw new Error('full'); }; });
+  answer(true);
+  await click('Delete');
+  assert.match(await page.textContent('#notes'), /Not deleted/);
+  assert.deepEqual(await notes(), before);
+});

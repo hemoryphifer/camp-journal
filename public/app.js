@@ -148,6 +148,20 @@ function noteItem(n) {
       editing = { id: n.id, text: n.text, site: n.site ?? '', error: '' };
       await showNotes();
     }, 'Could not open the note.')));
+    // The message sits on the note: the top of the screen may be out of view.
+    const error = document.createElement('p');
+    error.setAttribute('role', 'alert');
+    item.append(makeButton('Delete', () => run(async () => {
+      error.textContent = '';
+      if (!confirm('Delete this note and its photo? This cannot be undone.')) return;
+      try {
+        await journal.deleteNote(n.id);
+      } catch {
+        error.textContent = 'Not deleted. The note is still here.';
+        return;
+      }
+      await showNotes();
+    }, 'Could not reload the list.')), error);
   }
   return item;
 }

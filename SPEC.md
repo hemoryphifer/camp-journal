@@ -60,9 +60,9 @@ Checked on iPhone in airplane mode unless noted.
 - [x] I can save a note with a site and see the site on it
 - [x] The Site box still has its value after saving, and after closing and reopening the app
 - [x] Starting a new trip to replace an earlier one clears the Site box
-- [ ] I can change a note's text and site, and the change is still there after reopening
-- [ ] Cancelling an edit, or closing the app during one, leaves the note as it was
-- [ ] An edit cannot leave a note with no text and no photo
+- [x] I can change a note's text and site, and the change is still there after reopening
+- [x] Cancelling an edit, or closing the app during one, leaves the note as it was
+- [x] An edit cannot leave a note with no text and no photo
 - [ ] If I delete a note and confirm, it stays gone after reopening
 - [ ] If I cancel a delete, the note stays
 - [ ] If saving an edit or a delete fails, the note is unchanged and I see a message (automated test)
