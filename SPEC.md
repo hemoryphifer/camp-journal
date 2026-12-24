@@ -67,3 +67,36 @@ Checked on iPhone in airplane mode unless noted.
 - [x] If I cancel a delete, the note stays
 - [x] If saving an edit or a delete fails, the note is unchanged and I see a message (automated test)
 - [x] A download that mixes old and new files is refused, and the old version keeps working (automated test)
+
+# Week 3 spec: back up notes
+
+**Problem:** The phone holds the only copy. Losing it, or deleting the Home Screen app, loses every note.
+
+**Goal:** Copy notes and photos off the phone whenever the app is open with a signal, without getting in the way of offline use.
+
+## In scope
+
+- One-way backup, phone to Cloudflare: notes in a D1 database, photos in R2 storage
+- Only my phone can use it: a long random backup key, entered once in the app and saved as a secret in Cloudflare, never in the repo
+- Backup runs while the app is open: at launch, after a save, edit or delete, and when the signal returns
+- The screen shows how many notes are not backed up yet, and any backup failure
+- Sending the same note twice does not create a copy
+- An edit updates the backed-up note. A delete erases its text, site and photo there too
+- Existing notes are included in the first backup
+- Saving, editing and deleting work the same with no signal or no key
+
+## Out of scope for week 3
+
+Restoring from the backup, two-way sync, a second device, accounts, end-to-end encryption (Cloudflare and my Cloudflare account can read the backup), Background Sync, and trip screens and search (after backup works).
+
+## Done when
+
+Checked on iPhone unless noted.
+
+- [ ] Notes saved in airplane mode are backed up after I turn the signal on and open the app
+- [ ] The count of notes not backed up reaches zero, and the notes and photos are visible in the Cloudflare dashboard
+- [ ] With the signal off, the app saves as before and shows what is waiting
+- [ ] An edit and a delete both reach the backup
+- [ ] A request without the right key is refused (automated test)
+- [ ] An interrupted or repeated backup leaves one complete copy of each note (automated test)
+- [ ] A failed backup keeps the note on the phone and shows a message (automated test)

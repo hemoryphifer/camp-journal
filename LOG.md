@@ -3,7 +3,7 @@
 ## Where I am now
  
 - **Stage:** Weeks 1 and 2 done (version 10), checked from the iPhone Home Screen. Failure and update cases are checked by automated tests.
-- **Next step:** Agree the week 3 spec.
+- **Next step:** Review the week 3 spec.
 
 ## Plan
  
@@ -11,7 +11,7 @@
 |---|---|---|---|
 | 1 | Agent workflow: plan, execute, review | Quick note screen, saving on the phone, offline test on iPhone | Done |
 | 2 | Spec-driven development | Site field, edit and delete, data model ready for sync | Done |
-| 3 | Context and delegation | Sync, then trips and search | Not started |
+| 3 | Context and delegation | Backup, then trips and search | Spec drafted |
 | 4 | Verification: tests, code review, CI | Tests for lost connections, repeat syncs, failed uploads | Not started |
 | 5 | Evals | AI note tidy-up and "next time, bring" list | Not started |
 | Before 6 | Designing for real use | Design and usability pass | Not started |
