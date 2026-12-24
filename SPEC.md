@@ -20,6 +20,8 @@
 Editing or deleting notes, sync, accounts, search, maps, trip details and AI.
  
 ## Done when
+
+Passed on iPhone from the Home Screen icon on 2026-12-24.
  
 - [x] In airplane mode, I can start a trip, save a note with a photo and see it in the list
 - [x] After closing and reopening the app, the note and photo are still there
@@ -44,6 +46,7 @@ Editing or deleting notes, sync, accounts, search, maps, trip details and AI.
 - An edited note keeps its original time, and the app records when it was edited
 - A deleted note is erased (text, site and photo) and leaves a hidden "deleted" record for later sync
 - Week 1 notes and drafts survive the update
+- An update is used only if all its files are from the same version
 
 ## Out of scope for week 2
 
@@ -54,12 +57,13 @@ Changing a saved note's photo, moving a note to another trip, restoring deleted 
 Checked on iPhone in airplane mode unless noted.
 
 - [ ] After the update, my week 1 notes, photos and draft are still there
-- [ ] I can save a note with a site and see the site on it
-- [ ] The Site box still has its value after saving, and after closing and reopening the app
-- [ ] Starting a new trip to replace an earlier one clears the Site box
+- [x] I can save a note with a site and see the site on it
+- [x] The Site box still has its value after saving, and after closing and reopening the app
+- [x] Starting a new trip to replace an earlier one clears the Site box
 - [ ] I can change a note's text and site, and the change is still there after reopening
 - [ ] Cancelling an edit, or closing the app during one, leaves the note as it was
 - [ ] An edit cannot leave a note with no text and no photo
 - [ ] If I delete a note and confirm, it stays gone after reopening
 - [ ] If I cancel a delete, the note stays
 - [ ] If saving an edit or a delete fails, the note is unchanged and I see a message (automated test)
+- [ ] A download that mixes old and new files is refused, and the old version keeps working (automated test)

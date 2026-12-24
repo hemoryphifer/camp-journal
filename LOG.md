@@ -2,8 +2,8 @@
  
 ## Where I am now
  
-- **Stage:** Week 1 done. The full run passed on iPhone; failed save is checked by automated test only.
-- **Next step:** Merge the site field and test it on iPhone.
+- **Stage:** Week 1 done, checked from the iPhone Home Screen; failed save by automated test only. Week 2 site field done (version 7).
+- **Next step:** Decide on the mixed-files fix, then build editing.
 
 ## Plan
  
@@ -132,3 +132,17 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 - **Learned:** Safari and the Home Screen app keep separate data.
 - **Stuck on:** Not reproduced in desktop Chromium. Suspected cause, unconfirmed: the phone cached new and old files together.
 - **Next:** Deploy version 7, which downloads every file again, and retest from the Home Screen.
+
+### 2026-12-24, correction
+
+- **Did:** Found that the earlier iPhone tests ran in Safari. Version 7 shows the site on notes.
+- **Learned:** A Safari pass does not show the Home Screen app works. They keep separate data.
+- **Stuck on:** Nothing open.
+- **Next:** Rerun the week 1 checks and the site field checks from the Home Screen icon.
+
+### 2026-12-24, Home Screen run
+
+- **Did:** The week 1 checks and the site field checks passed from the Home Screen icon.
+- **Learned:** Test where the app will actually be used.
+- **Stuck on:** Nothing open.
+- **Next:** Decide on the mixed-files fix, then editing.
