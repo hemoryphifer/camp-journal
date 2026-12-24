@@ -68,13 +68,22 @@ Checked on iPhone in airplane mode unless noted.
 - [x] If saving an edit or a delete fails, the note is unchanged and I see a message (automated test)
 - [x] A download that mixes old and new files is refused, and the old version keeps working (automated test)
 
-# Week 3 spec: back up notes
+# Week 3 spec: export and back up notes
 
 **Problem:** The phone holds the only copy. Losing it, or deleting the Home Screen app, loses every note.
 
 **Goal:** Copy notes and photos off the phone whenever the app is open with a signal, without getting in the way of offline use.
 
-## In scope
+## Slice 1: export to a file
+
+- An Export button makes one readable file with every note's date, site, text and photo, and opens the iPhone share sheet, where I can save it to iCloud Drive
+- The screen shows when I last exported and how many notes changed since
+- Works with no signal, and for testers too
+- Deleted notes are not in the file. Loading a file back into the app is out of scope
+
+## Slice 2: cloud backup, for my phone only
+
+Testers use the app without it.
 
 - One-way backup, phone to Cloudflare: notes in a D1 database, photos in R2 storage
 - Only my phone can use it: a long random backup key, entered once in the app and saved as a secret in Cloudflare, never in the repo
@@ -92,6 +101,15 @@ Restoring from the backup, two-way sync, a second device, accounts, end-to-end e
 ## Done when
 
 Checked on iPhone unless noted.
+
+Slice 1:
+
+- [ ] In airplane mode, I can export and save the file through the share sheet
+- [ ] The file opens in the Files app and shows every note with its site, text and photo
+- [ ] Cancelling the share sheet does not count as an export
+- [ ] A failed export shows a message and changes no notes (automated test)
+
+Slice 2:
 
 - [ ] Notes saved in airplane mode are backed up after I turn the signal on and open the app
 - [ ] The count of notes not backed up reaches zero, and the notes and photos are visible in the Cloudflare dashboard

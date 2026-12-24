@@ -11,7 +11,7 @@
 |---|---|---|---|
 | 1 | Agent workflow: plan, execute, review | Quick note screen, saving on the phone, offline test on iPhone | Done |
 | 2 | Spec-driven development | Site field, edit and delete, data model ready for sync | Done |
-| 3 | Context and delegation | Backup, then trips and search | Spec drafted |
+| 3 | Context and delegation | Export, cloud backup, then trips and search | Spec drafted |
 | 4 | Verification: tests, code review, CI | Tests for lost connections, repeat syncs, failed uploads | Not started |
 | 5 | Evals | AI note tidy-up and "next time, bring" list | Not started |
 | Before 6 | Designing for real use | Design and usability pass | Not started |
@@ -48,6 +48,8 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 | 2026-12-24 | Merge week 1 into `main` and deploy from `main` | `main` should hold the working app before new work starts |
 | 2026-12-24 | Week 2 adds a site field, then editing, then deleting | Finding notes about one site matters most, and mistakes need fixing |
 | 2026-12-24 | Deleting erases the content and keeps a hidden record | Sync needs to know it was deleted, without holding on to the photo |
+| 2026-12-24 | Export to a file first, then cloud backup | Export protects notes soonest; cloud backup removes the need to remember |
+| 2026-12-24 | Testers get no cloud backup | They don't need it, and it would put their data in my storage |
 
 ## Curriculum changes
  
@@ -62,6 +64,7 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 | 2026-12-24 | Start week 2 without a real-use trial first | My choice |
 | 2026-12-24 | Week 2 grows from the data model alone to include edit and delete | Sync in week 3 depends on how they are recorded |
 | 2026-12-24 | Add a design and usability pass before week 6 | Design once the features are settled, before using it on a trip |
+| 2026-12-24 | Week 3 starts with export before sync | My choice after comparing the two |
 
 ## Session log
  
