@@ -46,6 +46,7 @@ Passed on iPhone from the Home Screen icon on 2026-12-24.
 - An edited note keeps its original time, and the app records when it was edited
 - A deleted note is erased (text, site and photo) and leaves a hidden "deleted" record for later sync
 - Week 1 notes and drafts survive the update
+- An update is used only if all its files are from the same version
 
 ## Out of scope for week 2
 
@@ -65,3 +66,4 @@ Checked on iPhone in airplane mode unless noted.
 - [ ] If I delete a note and confirm, it stays gone after reopening
 - [ ] If I cancel a delete, the note stays
 - [ ] If saving an edit or a delete fails, the note is unchanged and I see a message (automated test)
+- [ ] A download that mixes old and new files is refused, and the old version keeps working (automated test)
