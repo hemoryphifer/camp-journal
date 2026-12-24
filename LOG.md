@@ -3,17 +3,18 @@
 ## Where I am now
  
 - **Stage:** Week 1 done. The full run passed on iPhone; failed save is checked by automated test only.
-- **Next step:** Review the week 2 spec, then build the site field.
+- **Next step:** Build and test the site field.
 
 ## Plan
  
 | Week | Learn | Build | Status |
 |---|---|---|---|
 | 1 | Agent workflow: plan, execute, review | Quick note screen, saving on the phone, offline test on iPhone | Done |
-| 2 | Spec-driven development | Site field, edit and delete, data model ready for sync | Spec drafted |
+| 2 | Spec-driven development | Site field, edit and delete, data model ready for sync | Spec approved |
 | 3 | Context and delegation | Sync, then trips and search | Not started |
 | 4 | Verification: tests, code review, CI | Tests for lost connections, repeat syncs, failed uploads | Not started |
 | 5 | Evals | AI note tidy-up and "next time, bring" list | Not started |
+| Before 6 | Designing for real use | Design and usability pass | Not started |
 | 6 | Shipping safely | Deploy, protect data, use it for a trip | Not started |
  
 Pace: about 4 to 5 hours a week (unconfirmed estimate).
@@ -60,6 +61,7 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 | 2026-12-24 | Claude explains why decisions were made instead of quizzing me first | My preference |
 | 2026-12-24 | Start week 2 without a real-use trial first | My choice |
 | 2026-12-24 | Week 2 grows from the data model alone to include edit and delete | Sync in week 3 depends on how they are recorded |
+| 2026-12-24 | Add a design and usability pass before week 6 | Design once the features are settled, before using it on a trip |
 
 ## Session log
  
