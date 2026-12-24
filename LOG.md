@@ -125,3 +125,10 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 - **Learned:** Saving on every change protects a draft. A check should look at what is stored as well as what is on screen.
 - **Stuck on:** Nothing open.
 - **Next:** Review how a save works in `app.js` and `db.js`, then plan week 2. Known gaps: no backup or export, no edit or delete, no site field.
+
+### 2026-12-24, site field bug
+
+- **Did:** Tested version 6 on iPhone in Safari. Notes saved but showed no site.
+- **Learned:** Safari and the Home Screen app keep separate data.
+- **Stuck on:** Not reproduced in desktop Chromium. Suspected cause, unconfirmed: the phone cached new and old files together.
+- **Next:** Deploy version 7, which downloads every file again, and retest from the Home Screen.
