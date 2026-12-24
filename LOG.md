@@ -9,8 +9,8 @@
  
 | Week | Learn | Build | Status |
 |---|---|---|---|
-| 1 | Agent workflow: plan, execute, review | Quick note screen, offline test on iPhone | Not started |
-| 2 | Spec-driven development | Data model and saving on the phone | Not started |
+| 1 | Agent workflow: plan, execute, review | Quick note screen, saving on the phone, offline test on iPhone | Not started |
+| 2 | Spec-driven development | Refine the data model and saving | Not started |
 | 3 | Context and delegation | Sync, then trips and search | Not started |
 | 4 | Verification: tests, code review, CI | Tests for lost connections, repeat syncs, failed uploads | Not started |
 | 5 | Evals | AI note tidy-up and "next time, bring" list | Not started |
@@ -31,6 +31,11 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 | 2026-12-24 | No editing or deleting in week 1 | Keep the slice small |
 | 2026-12-24 | Build in Claude Code | Work has moved to files and code |
 | 2026-12-24 | Confirm before replacing an active trip | An accidental tap would split a trip, and week 1 has no editing |
+| 2026-12-24 | One photo per note; a photo alone can be saved | Keeps the screen small, and a photo can be the whole note |
+| 2026-12-24 | The draft keeps an unsaved photo | Losing it would be losing a note |
+| 2026-12-24 | The list shows all trips | Filtering can wait |
+| 2026-12-24 | Show a version number | To tell which deploy the phone is running |
+| 2026-12-24 | Type the site number in the note; no site field yet | Finding notes about one site matters most later; see how this works first |
  
 ## Curriculum changes
  
@@ -39,6 +44,7 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 | 2026-12-24 | Project switched from a feedback tool to a camping journal | Personal interest |
 | 2026-12-24 | Offline moved into week 1 | Notes are captured at the campsite |
 | 2026-12-24 | Sync runs while the app is open | No Background Sync on iPhone web apps |
+| 2026-12-24 | Saving on the phone moved from week 2 to week 1 | Week 1 can't pass without it |
  
 ## Session log
  
@@ -54,5 +60,7 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 - **Did:** Reviewed the week 1 plan, asked whether to build full CRUD from the start and added a trip confirmation to the spec.
 - **Learned:** Preventing a mistake can be a smaller change than adding edit and delete to fix it.
 - **Stuck on:** Nothing yet.
-- **Next:** Settle the other spec gaps and finish critiquing the plan.
+- **Next:** Approve the revised plan.
  
+
+**Camp use, in my words (input for later weeks):** site conditions (space, paving, level, trees), nearby bathrooms, playground and amenities, other sites to consider, to-dos such as buying wood, and second thoughts after a day or two. Later, I most want to find the notes about one site.

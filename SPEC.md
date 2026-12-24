@@ -8,7 +8,10 @@
 - Each note records the time automatically and belongs to the current trip
 - If a trip is already active, tapping start asks me to confirm before starting a new one
 - Whatever I type is kept as a draft automatically, before I tap save
-- A list of saved notes, newest first
+- One photo per note, and a note can be a photo with no text
+- An unsaved photo is kept in the draft, like the text
+- A list of saved notes from all trips, newest first
+- A small version number on the screen
 - Opens from the iPhone Home Screen in airplane mode
  
 ## Out of scope for week 1
@@ -19,8 +22,8 @@ Editing or deleting notes, sync, accounts, search, maps, trip details and AI.
  
 - [ ] In airplane mode, I can start a trip, save a note with a photo and see it in the list
 - [ ] After closing and reopening the app, the note and photo are still there
-- [ ] If I type, close the app without saving and reopen it, my text is still there
-- [ ] Tapping save on an empty note does nothing
+- [ ] If I type, close the app without saving and reopen it, my text and photo are still there
+- [ ] Tapping save with no photo and no text (or only spaces) does nothing
 - [ ] If I tap save before starting a trip, I am asked to start one and my text stays
 - [ ] If a trip is active and I tap start, I am asked to confirm, and cancelling keeps the current trip
 - [ ] If a save fails, my text stays on screen and I see a message
