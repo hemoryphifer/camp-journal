@@ -8,7 +8,7 @@ const { createHash } = require('node:crypto');
 const ROOT = path.join(__dirname, '..', 'public');
 const VERSION_FILE = path.join(ROOT, 'version.js');
 // './' is index.html.
-const FILES = ['./', 'styles.css', 'db.js', 'photo.js', 'app.js',
+const FILES = ['./', 'styles.css', 'db.js', 'photo.js', 'export.js', 'app.js',
   'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 
 const hashes = () => Object.fromEntries(FILES.map((url) => [url, createHash('sha256')

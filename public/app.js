@@ -170,7 +170,69 @@ async function showNotes() {
   const notes = await journal.allNotes();
   list.querySelectorAll('img').forEach((img) => URL.revokeObjectURL(img.src));
   list.replaceChildren(...notes.map(noteItem));
+  // A file prepared earlier may now be out of date.
+  readyExport = undefined;
+  shareButton.hidden = true;
+  await showExportState();
 }
+
+// Export takes two taps: iOS opens the share sheet only straight from a tap,
+// so the file is built first and shared by the second button.
+const EXPORT_KEY = 'camp-journal-exported-at';
+const exportButton = document.getElementById('export');
+const shareButton = document.getElementById('share');
+const exportState = document.getElementById('export-state');
+const exportMessage = document.getElementById('export-message');
+let readyExport; // { file, builtAt }
+
+async function showExportState() {
+  const last = Number(localStorage.getItem(EXPORT_KEY));
+  const changed = (await journal.everyNote())
+    .filter((n) => (n.deletedAt ?? n.updatedAt ?? n.createdAt) > last).length;
+  const when = last ? `Last exported ${new Date(last).toLocaleString()}.` : 'Not exported yet.';
+  exportState.textContent = `${when} ${changed} ${changed === 1 ? 'note' : 'notes'} changed since.`;
+}
+
+exportButton.addEventListener('click', () => run(async () => {
+  exportMessage.textContent = '';
+  try {
+    const builtAt = Date.now();
+    readyExport = { file: exportFile(await journal.allNotes()), builtAt };
+    shareButton.hidden = false;
+    exportMessage.textContent = 'File ready. Tap Save file.';
+  } catch {
+    exportMessage.textContent = 'Could not make the file. Your notes are unchanged.';
+  }
+}, ''));
+
+function download(file) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(file);
+  link.download = file.name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+}
+
+shareButton.addEventListener('click', async () => {
+  const { file, builtAt } = readyExport;
+  if (!navigator.canShare?.({ files: [file] })) {
+    // The browser can't say whether a download was kept, so don't record it.
+    download(file);
+    exportMessage.textContent = 'Downloaded. Check that the file was saved.';
+    return;
+  }
+  try {
+    await navigator.share({ files: [file] });
+  } catch (error) {
+    exportMessage.textContent = error.name === 'AbortError'
+      ? 'Not exported.' : 'Could not share the file. Your notes are unchanged.';
+    return;
+  }
+  localStorage.setItem(EXPORT_KEY, String(builtAt));
+  exportMessage.textContent = 'Exported.';
+  shareButton.hidden = true;
+  await showExportState();
+});
 
 // One action at a time, so a double tap can't save or start twice.
 async function run(action, failure) {

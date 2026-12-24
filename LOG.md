@@ -3,7 +3,7 @@
 ## Where I am now
  
 - **Stage:** Weeks 1 and 2 done (version 10), checked from the iPhone Home Screen. Failure and update cases are checked by automated tests.
-- **Next step:** Review the week 3 spec.
+- **Next step:** Test export on iPhone.
 
 ## Plan
  
@@ -170,3 +170,10 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 - **Learned:** Check an update on top of real data, and in the place the app is used.
 - **Stuck on:** Nothing open.
 - **Next:** Week 3 spec. Still no backup: the phone holds the only copy.
+
+### 2026-12-24, export
+
+- **Did:** Compared cloud backup, Supabase and export. Claude wrote the export button.
+- **Learned:** A web app can't write to iCloud on its own, so saving there goes through the share sheet.
+- **Stuck on:** Nothing open.
+- **Next:** Check on iPhone that the share sheet accepts the file and the file opens in Files.
