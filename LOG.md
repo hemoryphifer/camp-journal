@@ -38,6 +38,8 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 | 2026-12-24 | Type the site number in the note; no site field yet | Finding notes about one site matters most later; see how this works first |
 | 2026-12-24 | Plain HTML, CSS and JavaScript with IndexedDB and a service worker, on Cloudflare Workers static assets | No build step, readable offline code, and the app gets its own origin |
  
+| 2026-12-24 | Cloudflare deploys from `claude/happy-hawking-a1h7k3`, with preview builds off | One stable address for the phone without merging unreviewed code into `main` |
+
 ## Curriculum changes
  
 | Date | Change | Why |
@@ -72,3 +74,5 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 - **Learned:** To be filled in after review.
 - **Stuck on:** GitHub write access blocked the first push; fixed.
 - **Next:** Review the code, deploy and test on iPhone.
+
+**Cloudflare setup:** Connected `camp-journal` only. Setup had no production branch field, so the first builds ran from `main` and failed. Switched the branch afterward; a new push is needed to start a build.
