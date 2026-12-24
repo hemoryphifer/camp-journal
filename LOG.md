@@ -2,14 +2,14 @@
  
 ## Where I am now
  
-- **Stage:** Week 1 plan approved. Steps 1 to 4 passed on iPhone. Step 5 (failure tests, remove photo) written, not yet tested on iPhone.
-- **Next step:** Deploy step 5, then run every "Done when" item on iPhone.
- 
+- **Stage:** Week 1 done. The full run passed on iPhone; failed save is checked by automated test only.
+- **Next step:** Use the app, then plan week 2.
+
 ## Plan
  
 | Week | Learn | Build | Status |
 |---|---|---|---|
-| 1 | Agent workflow: plan, execute, review | Quick note screen, saving on the phone, offline test on iPhone | In progress |
+| 1 | Agent workflow: plan, execute, review | Quick note screen, saving on the phone, offline test on iPhone | Done |
 | 2 | Spec-driven development | Refine the data model and saving | Not started |
 | 3 | Context and delegation | Sync, then trips and search | Not started |
 | 4 | Verification: tests, code review, CI | Tests for lost connections, repeat syncs, failed uploads | Not started |
@@ -109,3 +109,10 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 - **Learned:** A camera shot taken in the app does not appear in the Photos app, so the app holds the only copy.
 - **Stuck on:** Nothing yet.
 - **Next:** Full run of every "Done when" item on iPhone.
+
+### 2026-12-24, step 6
+
+- **Did:** Remove photo and the full "Done when" run passed on iPhone.
+- **Learned:** Saving on every change protects a draft. A check should look at what is stored as well as what is on screen.
+- **Stuck on:** Nothing open.
+- **Next:** Review how a save works in `app.js` and `db.js`, then plan week 2. Known gaps: no backup or export, no edit or delete, no site field.
