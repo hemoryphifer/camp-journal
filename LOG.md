@@ -30,6 +30,7 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 | 2026-12-24 | A trip starts with a button | My choice |
 | 2026-12-24 | No editing or deleting in week 1 | Keep the slice small |
 | 2026-12-24 | Build in Claude Code | Work has moved to files and code |
+| 2026-12-24 | Confirm before replacing an active trip | An accidental tap would split a trip, and week 1 has no editing |
  
 ## Curriculum changes
  
@@ -47,4 +48,11 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 - **Learned:** Acceptance criteria should pass or fail visibly. I spotted that closing the app before saving could lose a note.
 - **Stuck on:** Nothing yet.
 - **Next:** Review Claude Code's first plan.
+
+### 2026-12-24, plan review
+
+- **Did:** Reviewed the week 1 plan, asked whether to build full CRUD from the start and added a trip confirmation to the spec.
+- **Learned:** Preventing a mistake can be a smaller change than adding edit and delete to fix it.
+- **Stuck on:** Nothing yet.
+- **Next:** Settle the other spec gaps and finish critiquing the plan.
  

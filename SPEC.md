@@ -6,6 +6,7 @@
  
 - One screen with a start trip button, a text box, an add photo button and a save button
 - Each note records the time automatically and belongs to the current trip
+- If a trip is already active, tapping start asks me to confirm before starting a new one
 - Whatever I type is kept as a draft automatically, before I tap save
 - A list of saved notes, newest first
 - Opens from the iPhone Home Screen in airplane mode
@@ -21,5 +22,6 @@ Editing or deleting notes, sync, accounts, search, maps, trip details and AI.
 - [ ] If I type, close the app without saving and reopen it, my text is still there
 - [ ] Tapping save on an empty note does nothing
 - [ ] If I tap save before starting a trip, I am asked to start one and my text stays
+- [ ] If a trip is active and I tap start, I am asked to confirm, and cancelling keeps the current trip
 - [ ] If a save fails, my text stays on screen and I see a message
  
