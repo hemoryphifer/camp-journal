@@ -69,12 +69,24 @@ self.journal = {
     };
     return read;
   }),
+  // Replace the note with a bare record: text, site and photo are gone, and
+  // deletedAt lets sync pass the deletion on instead of bringing the note back.
+  deleteNote: (id) => withTx('notes', 'readwrite', (tx) => {
+    const store = tx.objectStore('notes');
+    const read = store.get(id);
+    read.onsuccess = () => {
+      if (!read.result) return tx.abort();
+      const { tripId, createdAt } = read.result;
+      store.put({ id, tripId, createdAt, deletedAt: Date.now() });
+    };
+    return read;
+  }),
   setDraftPhoto: (photo) => withStore('drafts', 'readwrite', (s) => s.put(photo, 'photo')),
   removeDraftPhoto: () => withStore('drafts', 'readwrite', (s) => s.delete('photo')),
   draftPhoto: () => withStore('drafts', 'readonly', (s) => s.get('photo')),
   // All trips, newest first.
   async allNotes() {
     const notes = await withStore('notes', 'readonly', (s) => s.getAll());
-    return notes.sort((a, b) => b.createdAt - a.createdAt);
+    return notes.filter((n) => !n.deletedAt).sort((a, b) => b.createdAt - a.createdAt);
   },
 };

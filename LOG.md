@@ -3,7 +3,7 @@
 ## Where I am now
  
 - **Stage:** Week 1 done, checked from the iPhone Home Screen; failed save by automated test only. Week 2 site field done (version 7).
-- **Next step:** Test editing on iPhone, then build delete.
+- **Next step:** Test delete on iPhone to finish week 2.
 
 ## Plan
  
@@ -153,3 +153,10 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 - **Learned:** An update should be used only when all its files belong together.
 - **Stuck on:** Nothing open.
 - **Next:** Test editing on iPhone.
+
+### 2026-12-24, delete
+
+- **Did:** Editing passed on iPhone in airplane mode. Claude wrote delete.
+- **Learned:** A deleted note needs a record that it was deleted, so sync doesn't bring it back.
+- **Stuck on:** Nothing open.
+- **Next:** Test delete on iPhone. For the design pass: large photos make the list slow to scroll.
