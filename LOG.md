@@ -2,8 +2,8 @@
  
 ## Where I am now
  
-- **Stage:** Week 1 plan approved. Steps 1 to 3 passed on iPhone. Step 4 (photos) written, not yet tested on iPhone.
-- **Next step:** Deploy step 4 and test it on iPhone.
+- **Stage:** Week 1 plan approved. Steps 1 to 4 passed on iPhone. Step 5 (failure tests, remove photo) written, not yet tested on iPhone.
+- **Next step:** Deploy step 5, then run every "Done when" item on iPhone.
  
 ## Plan
  
@@ -42,6 +42,8 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 | 2026-12-24 | A trip is `id` and `startedAt`; a note is `id`, `tripId`, `createdAt` and `text` | Only what week 1 needs or would be painful to add later |
 | 2026-12-24 | The newest trip is the active one | No end button, so a separate marker could only fall out of step |
 | 2026-12-24 | Draft photo lives in IndexedDB; photos are resized to 1600 px JPEG | `localStorage` is too small for photos; redrawing drops location data |
+| 2026-12-24 | Add a remove photo button | A wrong photo would otherwise stay in the draft |
+| 2026-12-24 | Keep automated checks in the repo, using Playwright | So each later change can be checked |
 
 ## Curriculum changes
  
@@ -100,3 +102,10 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 - **Learned:** To be filled in after review.
 - **Stuck on:** Nothing yet.
 - **Next:** Test camera and library photos offline on iPhone.
+
+### 2026-12-24, step 5
+
+- **Did:** Step 4 passed on iPhone. Claude added the remove photo button and automated tests.
+- **Learned:** A camera shot taken in the app does not appear in the Photos app, so the app holds the only copy.
+- **Stuck on:** Nothing yet.
+- **Next:** Full run of every "Done when" item on iPhone.

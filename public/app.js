@@ -40,7 +40,8 @@ const list = document.getElementById('notes');
 const photoButton = document.getElementById('add-photo');
 const photoInput = document.getElementById('photo-input');
 const preview = document.getElementById('preview');
-const buttons = [startButton, saveButton, photoButton];
+const removeButton = document.getElementById('remove-photo');
+const buttons = [startButton, saveButton, photoButton, removeButton];
 let draftPhoto; // { type, bytes } or undefined
 
 const photoUrl = (p) => URL.createObjectURL(new Blob([p.bytes], { type: p.type }));
@@ -48,7 +49,7 @@ const photoUrl = (p) => URL.createObjectURL(new Blob([p.bytes], { type: p.type }
 function showPreview(photo) {
   if (preview.src) URL.revokeObjectURL(preview.src);
   draftPhoto = photo;
-  preview.hidden = !photo;
+  preview.hidden = removeButton.hidden = !photo;
   if (photo) preview.src = photoUrl(photo);
   else preview.removeAttribute('src');
 }
@@ -94,6 +95,12 @@ startButton.addEventListener('click', () => run(async () => {
 }, 'Could not start the trip. Try again.'));
 
 photoButton.addEventListener('click', () => photoInput.click());
+
+// Delete from storage first, so the screen never claims more than is true.
+removeButton.addEventListener('click', () => run(async () => {
+  await journal.removeDraftPhoto();
+  showPreview();
+}, 'Could not remove the photo. Try again.'));
 
 photoInput.addEventListener('change', () => run(async () => {
   const file = photoInput.files[0];

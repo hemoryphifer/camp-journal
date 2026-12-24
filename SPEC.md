@@ -10,6 +10,7 @@
 - Whatever I type is kept as a draft automatically, before I tap save
 - One photo per note, and a note can be a photo with no text
 - An unsaved photo is kept in the draft, like the text
+- A button to remove the unsaved photo
 - A list of saved notes from all trips, newest first
 - A small version number on the screen
 - Opens from the iPhone Home Screen in airplane mode
@@ -26,5 +27,6 @@ Editing or deleting notes, sync, accounts, search, maps, trip details and AI.
 - [ ] Tapping save with no photo and no text (or only spaces) does nothing
 - [ ] If I tap save before starting a trip, I am asked to start one and my text stays
 - [ ] If a trip is active and I tap start, I am asked to confirm, and cancelling keeps the current trip
+- [ ] If I remove an unsaved photo and reopen the app, it stays removed
 - [ ] If a save fails, my text stays on screen and I see a message
  

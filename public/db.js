@@ -59,6 +59,7 @@ self.journal = {
       { id: crypto.randomUUID(), tripId, createdAt: Date.now(), text, photo });
   }),
   setDraftPhoto: (photo) => withStore('drafts', 'readwrite', (s) => s.put(photo, 'photo')),
+  removeDraftPhoto: () => withStore('drafts', 'readwrite', (s) => s.delete('photo')),
   draftPhoto: () => withStore('drafts', 'readonly', (s) => s.get('photo')),
   // All trips, newest first.
   async allNotes() {
