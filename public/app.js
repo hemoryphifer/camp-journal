@@ -57,7 +57,6 @@ const photoButton = document.getElementById('add-photo');
 const photoInput = document.getElementById('photo-input');
 const preview = document.getElementById('preview');
 const removeButton = document.getElementById('remove-photo');
-const buttons = [startButton, saveButton, photoButton, removeButton];
 let draftPhoto; // { type, bytes } or undefined
 
 const photoUrl = (p) => URL.createObjectURL(new Blob([p.bytes], { type: p.type }));
@@ -70,43 +69,105 @@ function showPreview(photo) {
   else preview.removeAttribute('src');
 }
 
-async function showNotes() {
-  const notes = await journal.allNotes();
-  list.querySelectorAll('img').forEach((img) => URL.revokeObjectURL(img.src));
-  list.replaceChildren(...notes.map((n) => {
-    const item = document.createElement('li');
-    const time = document.createElement('time');
-    time.dateTime = new Date(n.createdAt).toISOString();
-    time.textContent = new Date(n.createdAt).toLocaleString([], {
-      weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
-    });
-    item.append(time);
+// The one edit in progress: { id, text, site, error }. It lives only in memory,
+// so closing the app drops it and leaves the saved note as it was. Keeping it
+// here means redrawing the list doesn't lose what has been typed.
+let editing;
+
+function makeButton(label, onClick) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = label;
+  button.addEventListener('click', onClick);
+  return button;
+}
+
+function field(tag, label, key) {
+  const wrapper = document.createElement('label');
+  const input = document.createElement(tag);
+  input.value = editing[key];
+  input.addEventListener('input', () => { editing[key] = input.value; });
+  wrapper.append(label, input);
+  return wrapper;
+}
+
+function editForm(n) {
+  const error = document.createElement('p');
+  error.setAttribute('role', 'alert');
+  error.textContent = editing.error;
+  const fail = (text) => { editing.error = error.textContent = text; };
+  const save = makeButton('Save changes', () => run(async () => {
+    const text = editing.text;
+    const where = editing.site.trim();
+    if (!text.trim() && !n.photo) return fail('A note needs text or a photo.');
+    if (text !== n.text || where !== (n.site ?? '')) {
+      try {
+        await journal.updateNote(n.id, text, where);
+      } catch {
+        return fail('Change not saved. The note is as it was.');
+      }
+    }
+    editing = undefined;
+    await showNotes();
+  }, 'Could not reload the list.'));
+  const cancel = makeButton('Cancel', () => run(async () => {
+    editing = undefined;
+    await showNotes();
+  }, 'Could not reload the list.'));
+  return [field('input', 'Site', 'site'), field('textarea', 'Note', 'text'), save, cancel, error];
+}
+
+function noteItem(n) {
+  const item = document.createElement('li');
+  const time = document.createElement('time');
+  time.dateTime = new Date(n.createdAt).toISOString();
+  time.textContent = new Date(n.createdAt).toLocaleString([], {
+    weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+  });
+  item.append(time);
+  const isEditing = editing?.id === n.id;
+  if (isEditing) {
+    item.append(...editForm(n));
+  } else {
     if (n.site) {
       const where = document.createElement('strong');
       where.textContent = `Site: ${n.site}\n`;
       item.append(where);
     }
     item.append(n.text); // text, never HTML
-    if (n.photo) {
-      const img = document.createElement('img');
-      img.src = photoUrl(n.photo);
-      img.alt = 'Photo';
-      item.append(img);
-    }
-    return item;
-  }));
+  }
+  if (n.photo) {
+    const img = document.createElement('img');
+    img.src = photoUrl(n.photo);
+    img.alt = 'Photo';
+    item.append(img);
+  }
+  // One edit at a time: the other Edit buttons are hidden until it ends.
+  if (!editing) {
+    item.append(makeButton('Edit', () => run(async () => {
+      editing = { id: n.id, text: n.text, site: n.site ?? '', error: '' };
+      await showNotes();
+    }, 'Could not open the note.')));
+  }
+  return item;
+}
+
+async function showNotes() {
+  const notes = await journal.allNotes();
+  list.querySelectorAll('img').forEach((img) => URL.revokeObjectURL(img.src));
+  list.replaceChildren(...notes.map(noteItem));
 }
 
 // One action at a time, so a double tap can't save or start twice.
 async function run(action, failure) {
-  buttons.forEach((b) => { b.disabled = true; });
+  document.querySelectorAll('button').forEach((b) => { b.disabled = true; });
   message.textContent = '';
   try {
     await action();
   } catch {
     message.textContent = failure;
   } finally {
-    buttons.forEach((b) => { b.disabled = false; });
+    document.querySelectorAll('button').forEach((b) => { b.disabled = false; });
   }
 }
 

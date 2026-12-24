@@ -58,6 +58,17 @@ self.journal = {
     return tx.objectStore('notes').add(
       { id: crypto.randomUUID(), tripId, createdAt: Date.now(), text, photo, site });
   }),
+  // Read and write in one transaction. Everything not edited (time, trip,
+  // photo) is carried over; updatedAt will tell sync which copy is newer.
+  updateNote: (id, text, site) => withTx('notes', 'readwrite', (tx) => {
+    const store = tx.objectStore('notes');
+    const read = store.get(id);
+    read.onsuccess = () => {
+      if (!read.result) tx.abort();
+      else store.put({ ...read.result, text, site, updatedAt: Date.now() });
+    };
+    return read;
+  }),
   setDraftPhoto: (photo) => withStore('drafts', 'readwrite', (s) => s.put(photo, 'photo')),
   removeDraftPhoto: () => withStore('drafts', 'readwrite', (s) => s.delete('photo')),
   draftPhoto: () => withStore('drafts', 'readonly', (s) => s.get('photo')),
