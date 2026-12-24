@@ -21,15 +21,15 @@ Editing or deleting notes, sync, accounts, search, maps, trip details and AI.
  
 ## Done when
 
-Passed in Safari on iPhone on 2026-12-24. Still to be checked from the Home Screen icon.
+Passed on iPhone from the Home Screen icon on 2026-12-24.
  
-- [ ] In airplane mode, I can start a trip, save a note with a photo and see it in the list
-- [ ] After closing and reopening the app, the note and photo are still there
-- [ ] If I type, close the app without saving and reopen it, my text and photo are still there
-- [ ] Tapping save with no photo and no text (or only spaces) does nothing
-- [ ] If I tap save before starting a trip, I am asked to start one and my text stays
-- [ ] If a trip is active and I tap start, I am asked to confirm, and cancelling keeps the current trip
-- [ ] If I remove an unsaved photo and reopen the app, it stays removed
+- [x] In airplane mode, I can start a trip, save a note with a photo and see it in the list
+- [x] After closing and reopening the app, the note and photo are still there
+- [x] If I type, close the app without saving and reopen it, my text and photo are still there
+- [x] Tapping save with no photo and no text (or only spaces) does nothing
+- [x] If I tap save before starting a trip, I am asked to start one and my text stays
+- [x] If a trip is active and I tap start, I am asked to confirm, and cancelling keeps the current trip
+- [x] If I remove an unsaved photo and reopen the app, it stays removed
 - [x] If a save fails, my text stays on screen and I see a message (checked by automated test only)
  
 
@@ -56,9 +56,9 @@ Changing a saved note's photo, moving a note to another trip, restoring deleted 
 Checked on iPhone in airplane mode unless noted.
 
 - [ ] After the update, my week 1 notes, photos and draft are still there
-- [ ] I can save a note with a site and see the site on it
-- [ ] The Site box still has its value after saving, and after closing and reopening the app
-- [ ] Starting a new trip to replace an earlier one clears the Site box
+- [x] I can save a note with a site and see the site on it
+- [x] The Site box still has its value after saving, and after closing and reopening the app
+- [x] Starting a new trip to replace an earlier one clears the Site box
 - [ ] I can change a note's text and site, and the change is still there after reopening
 - [ ] Cancelling an edit, or closing the app during one, leaves the note as it was
 - [ ] An edit cannot leave a note with no text and no photo
