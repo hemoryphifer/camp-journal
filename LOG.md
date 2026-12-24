@@ -2,15 +2,15 @@
  
 ## Where I am now
  
-- **Stage:** Week 1 spec agreed, repo created. Building has not started.
-- **Next step:** Get a plan from Claude Code and review it.
- 
+- **Stage:** Week 1 done. The full run passed on iPhone; failed save is checked by automated test only.
+- **Next step:** Agree the week 2 spec.
+
 ## Plan
  
 | Week | Learn | Build | Status |
 |---|---|---|---|
-| 1 | Agent workflow: plan, execute, review | Quick note screen, offline test on iPhone | Not started |
-| 2 | Spec-driven development | Data model and saving on the phone | Not started |
+| 1 | Agent workflow: plan, execute, review | Quick note screen, saving on the phone, offline test on iPhone | Done |
+| 2 | Spec-driven development | Refine the data model and saving | Not started |
 | 3 | Context and delegation | Sync, then trips and search | Not started |
 | 4 | Verification: tests, code review, CI | Tests for lost connections, repeat syncs, failed uploads | Not started |
 | 5 | Evals | AI note tidy-up and "next time, bring" list | Not started |
@@ -30,7 +30,22 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 | 2026-12-24 | A trip starts with a button | My choice |
 | 2026-12-24 | No editing or deleting in week 1 | Keep the slice small |
 | 2026-12-24 | Build in Claude Code | Work has moved to files and code |
+| 2026-12-24 | Confirm before replacing an active trip | An accidental tap would split a trip, and week 1 has no editing |
+| 2026-12-24 | One photo per note; a photo alone can be saved | Keeps the screen small, and a photo can be the whole note |
+| 2026-12-24 | The draft keeps an unsaved photo | Losing it would be losing a note |
+| 2026-12-24 | The list shows all trips | Filtering can wait |
+| 2026-12-24 | Show a version number | To tell which deploy the phone is running |
+| 2026-12-24 | Type the site number in the note; no site field yet | Finding notes about one site matters most later; see how this works first |
+| 2026-12-24 | Plain HTML, CSS and JavaScript with IndexedDB and a service worker, on Cloudflare Workers static assets | No build step, readable offline code, and the app gets its own origin |
  
+| 2026-12-24 | Cloudflare deploys from `claude/happy-hawking-a1h7k3`, with preview builds off | One stable address for the phone without merging unreviewed code into `main` |
+| 2026-12-24 | A trip is `id` and `startedAt`; a note is `id`, `tripId`, `createdAt` and `text` | Only what week 1 needs or would be painful to add later |
+| 2026-12-24 | The newest trip is the active one | No end button, so a separate marker could only fall out of step |
+| 2026-12-24 | Draft photo lives in IndexedDB; photos are resized to 1600 px JPEG | `localStorage` is too small for photos; redrawing drops location data |
+| 2026-12-24 | Add a remove photo button | A wrong photo would otherwise stay in the draft |
+| 2026-12-24 | Keep automated checks in the repo, using Playwright | So each later change can be checked |
+| 2026-12-24 | Merge week 1 into `main` and deploy from `main` | `main` should hold the working app before new work starts |
+
 ## Curriculum changes
  
 | Date | Change | Why |
@@ -38,7 +53,11 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 | 2026-12-24 | Project switched from a feedback tool to a camping journal | Personal interest |
 | 2026-12-24 | Offline moved into week 1 | Notes are captured at the campsite |
 | 2026-12-24 | Sync runs while the app is open | No Background Sync on iPhone web apps |
+| 2026-12-24 | Saving on the phone moved from week 2 to week 1 | Week 1 can't pass without it |
  
+| 2026-12-24 | Claude explains why decisions were made instead of quizzing me first | My preference |
+| 2026-12-24 | Start week 2 without a real-use trial first | My choice |
+
 ## Session log
  
 ### 2026-12-24
@@ -47,4 +66,57 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 - **Learned:** Acceptance criteria should pass or fail visibly. I spotted that closing the app before saving could lose a note.
 - **Stuck on:** Nothing yet.
 - **Next:** Review Claude Code's first plan.
+
+### 2026-12-24, plan review
+
+- **Did:** Reviewed the week 1 plan, asked whether to build full CRUD from the start and added a trip confirmation to the spec.
+- **Learned:** Preventing a mistake can be a smaller change than adding edit and delete to fix it.
+- **Stuck on:** Nothing yet.
+- **Next:** Approve the revised plan.
  
+
+**Camp use, in my words (input for later weeks):** site conditions (space, paving, level, trees), nearby bathrooms, playground and amenities, other sites to consider, to-dos such as buying wood, and second thoughts after a day or two. Later, I most want to find the notes about one site.
+
+### 2026-12-24, step 1
+
+- **Did:** Approved the plan. Claude wrote the offline shell and checked it in desktop Chromium. I skipped the offline prediction and have not reviewed the code yet.
+- **Learned:** To be filled in after review.
+- **Stuck on:** GitHub write access blocked the first push; fixed.
+- **Next:** Review the code, deploy and test on iPhone.
+
+**Cloudflare setup:** Connected `camp-journal` only. Setup had no production branch field, so the first builds ran from `main` and failed. Switched the branch afterward; a new push is needed to start a build.
+
+### 2026-12-24, step 2
+
+- **Did:** Step 1 deployed and passed the iPhone offline test. Chose when to save the draft. Claude wrote the text box and autosave.
+- **Learned:** Saving on every change doesn't depend on the app getting a chance to run something as it closes.
+- **Stuck on:** Nothing yet.
+- **Next:** Test the draft on iPhone, closing right after the last letter.
+
+### 2026-12-24, step 3
+
+- **Did:** Draft test passed on iPhone. Worked on the data fields, then Claude showed an answer and wrote step 3.
+- **Learned:** Each note needs its own ID.
+- **Stuck on:** Listing the other fields a note needs.
+- **Next:** Test step 3 on iPhone and review how a save works in `app.js` and `db.js`.
+
+### 2026-12-24, step 4
+
+- **Did:** Step 3 passed on iPhone. Claude wrote photo support. I skipped the draft storage question.
+- **Learned:** To be filled in after review.
+- **Stuck on:** Nothing yet.
+- **Next:** Test camera and library photos offline on iPhone.
+
+### 2026-12-24, step 5
+
+- **Did:** Step 4 passed on iPhone. Claude added the remove photo button and automated tests.
+- **Learned:** A camera shot taken in the app does not appear in the Photos app, so the app holds the only copy.
+- **Stuck on:** Nothing yet.
+- **Next:** Full run of every "Done when" item on iPhone.
+
+### 2026-12-24, step 6
+
+- **Did:** Remove photo and the full "Done when" run passed on iPhone.
+- **Learned:** Saving on every change protects a draft. A check should look at what is stored as well as what is on screen.
+- **Stuck on:** Nothing open.
+- **Next:** Review how a save works in `app.js` and `db.js`, then plan week 2. Known gaps: no backup or export, no edit or delete, no site field.
