@@ -37,9 +37,25 @@ const startButton = document.getElementById('start');
 const saveButton = document.getElementById('save');
 const message = document.getElementById('message');
 const list = document.getElementById('notes');
+const photoButton = document.getElementById('add-photo');
+const photoInput = document.getElementById('photo-input');
+const preview = document.getElementById('preview');
+const buttons = [startButton, saveButton, photoButton];
+let draftPhoto; // { type, bytes } or undefined
+
+const photoUrl = (p) => URL.createObjectURL(new Blob([p.bytes], { type: p.type }));
+
+function showPreview(photo) {
+  if (preview.src) URL.revokeObjectURL(preview.src);
+  draftPhoto = photo;
+  preview.hidden = !photo;
+  if (photo) preview.src = photoUrl(photo);
+  else preview.removeAttribute('src');
+}
 
 async function showNotes() {
   const notes = await journal.allNotes();
+  list.querySelectorAll('img').forEach((img) => URL.revokeObjectURL(img.src));
   list.replaceChildren(...notes.map((n) => {
     const item = document.createElement('li');
     const time = document.createElement('time');
@@ -48,20 +64,26 @@ async function showNotes() {
       weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
     });
     item.append(time, n.text); // text, never HTML
+    if (n.photo) {
+      const img = document.createElement('img');
+      img.src = photoUrl(n.photo);
+      img.alt = 'Photo';
+      item.append(img);
+    }
     return item;
   }));
 }
 
 // One action at a time, so a double tap can't save or start twice.
 async function run(action, failure) {
-  startButton.disabled = saveButton.disabled = true;
+  buttons.forEach((b) => { b.disabled = true; });
   message.textContent = '';
   try {
     await action();
   } catch {
     message.textContent = failure;
   } finally {
-    startButton.disabled = saveButton.disabled = false;
+    buttons.forEach((b) => { b.disabled = false; });
   }
 }
 
@@ -71,15 +93,28 @@ startButton.addEventListener('click', () => run(async () => {
   message.textContent = 'Trip started.';
 }, 'Could not start the trip. Try again.'));
 
+photoButton.addEventListener('click', () => photoInput.click());
+
+photoInput.addEventListener('change', () => run(async () => {
+  const file = photoInput.files[0];
+  photoInput.value = ''; // so the same photo can be chosen again
+  if (!file) return;
+  showPreview(await shrinkPhoto(file));
+  await journal.setDraftPhoto(draftPhoto).catch(() => {
+    message.textContent = 'Photo not kept in the draft. Tap Save before closing.';
+  });
+}, 'Could not add that photo.'));
+
 saveButton.addEventListener('click', () => run(async () => {
   const text = note.value;
-  if (!text.trim()) return;
+  if (!text.trim() && !draftPhoto) return;
   const trip = await journal.activeTrip();
   if (!trip) {
-    message.textContent = 'Tap Start trip first. Your text is still here.';
+    message.textContent = 'Tap Start trip first. Your note is still here.';
     return;
   }
-  await journal.addNote(trip.id, text);
+  await journal.addNote(trip.id, text, draftPhoto);
+  showPreview();
   // Cleared only after the save succeeded.
   if (note.value === text) {
     note.value = '';
@@ -87,9 +122,11 @@ saveButton.addEventListener('click', () => run(async () => {
   }
   message.textContent = 'Saved.';
   await showNotes().catch(() => { message.textContent = 'Saved, but the list could not load.'; });
-}, 'Not saved. Your text is still here.'));
+}, 'Not saved. Your note is still here.'));
 
-showNotes().catch(() => { message.textContent = 'Could not load your notes.'; });
+run(async () => showPreview(await journal.draftPhoto()), 'Could not load your draft photo.')
+  .then(showNotes)
+  .catch(() => { message.textContent = 'Could not load your notes.'; });
 
 // Ask the browser not to clear this app's data when space runs low.
 navigator.storage?.persist?.().catch(() => {});

@@ -2,8 +2,8 @@
  
 ## Where I am now
  
-- **Stage:** Week 1 plan approved. Steps 1 and 2 passed on iPhone. Step 3 (trips, notes, list) written, not yet tested on iPhone.
-- **Next step:** Deploy step 3 and test it on iPhone.
+- **Stage:** Week 1 plan approved. Steps 1 to 3 passed on iPhone. Step 4 (photos) written, not yet tested on iPhone.
+- **Next step:** Deploy step 4 and test it on iPhone.
  
 ## Plan
  
@@ -41,6 +41,7 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 | 2026-12-24 | Cloudflare deploys from `claude/happy-hawking-a1h7k3`, with preview builds off | One stable address for the phone without merging unreviewed code into `main` |
 | 2026-12-24 | A trip is `id` and `startedAt`; a note is `id`, `tripId`, `createdAt` and `text` | Only what week 1 needs or would be painful to add later |
 | 2026-12-24 | The newest trip is the active one | No end button, so a separate marker could only fall out of step |
+| 2026-12-24 | Draft photo lives in IndexedDB; photos are resized to 1600 px JPEG | `localStorage` is too small for photos; redrawing drops location data |
 
 ## Curriculum changes
  
@@ -92,3 +93,10 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 - **Learned:** Each note needs its own ID.
 - **Stuck on:** Listing the other fields a note needs.
 - **Next:** Test step 3 on iPhone and review how a save works in `app.js` and `db.js`.
+
+### 2026-12-24, step 4
+
+- **Did:** Step 3 passed on iPhone. Claude wrote photo support. I skipped the draft storage question.
+- **Learned:** To be filled in after review.
+- **Stuck on:** Nothing yet.
+- **Next:** Test camera and library photos offline on iPhone.
