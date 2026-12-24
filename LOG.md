@@ -3,7 +3,7 @@
 ## Where I am now
  
 - **Stage:** Week 1 done. The full run passed on iPhone; failed save is checked by automated test only.
-- **Next step:** Use the app, then plan week 2.
+- **Next step:** Agree the week 2 spec.
 
 ## Plan
  
@@ -44,6 +44,7 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 | 2026-12-24 | Draft photo lives in IndexedDB; photos are resized to 1600 px JPEG | `localStorage` is too small for photos; redrawing drops location data |
 | 2026-12-24 | Add a remove photo button | A wrong photo would otherwise stay in the draft |
 | 2026-12-24 | Keep automated checks in the repo, using Playwright | So each later change can be checked |
+| 2026-12-24 | Merge week 1 into `main` and deploy from `main` | `main` should hold the working app before new work starts |
 
 ## Curriculum changes
  
@@ -54,6 +55,9 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 | 2026-12-24 | Sync runs while the app is open | No Background Sync on iPhone web apps |
 | 2026-12-24 | Saving on the phone moved from week 2 to week 1 | Week 1 can't pass without it |
  
+| 2026-12-24 | Claude explains why decisions were made instead of quizzing me first | My preference |
+| 2026-12-24 | Start week 2 without a real-use trial first | My choice |
+
 ## Session log
  
 ### 2026-12-24

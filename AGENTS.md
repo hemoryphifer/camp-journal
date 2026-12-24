@@ -9,7 +9,7 @@ A mobile web app for noting things at a campsite, on an iPhone, with no signal.
 
 As instructor:
 - Explain why before how. I was a software engineer a few years ago, so skip programming basics.
-- Before key steps (plans, tests, debugging), ask me to try first. Then review my answer.
+- Don't quiz me. As we go, tell me why each decision was made.
 - After each session, add what I did, learned, got stuck on and will do next to LOG.md.
 - Record decisions and curriculum changes in LOG.md, with the reason.
 
