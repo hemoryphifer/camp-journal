@@ -2,15 +2,15 @@
  
 ## Where I am now
  
-- **Stage:** Week 1 done, checked from the iPhone Home Screen; failed save by automated test only. Week 2 site field done (version 7).
-- **Next step:** Test delete on iPhone to finish week 2.
+- **Stage:** Weeks 1 and 2 done (version 10), checked from the iPhone Home Screen. Failure and update cases are checked by automated tests.
+- **Next step:** Agree the week 3 spec.
 
 ## Plan
  
 | Week | Learn | Build | Status |
 |---|---|---|---|
 | 1 | Agent workflow: plan, execute, review | Quick note screen, saving on the phone, offline test on iPhone | Done |
-| 2 | Spec-driven development | Site field, edit and delete, data model ready for sync | Spec approved |
+| 2 | Spec-driven development | Site field, edit and delete, data model ready for sync | Done |
 | 3 | Context and delegation | Sync, then trips and search | Not started |
 | 4 | Verification: tests, code review, CI | Tests for lost connections, repeat syncs, failed uploads | Not started |
 | 5 | Evals | AI note tidy-up and "next time, bring" list | Not started |
@@ -160,3 +160,10 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 - **Learned:** A deleted note needs a record that it was deleted, so sync doesn't bring it back.
 - **Stuck on:** Nothing open.
 - **Next:** Test delete on iPhone. For the design pass: large photos make the list slow to scroll.
+
+### 2026-12-24, week 2 done
+
+- **Did:** Delete and the remaining week 2 checks passed on iPhone.
+- **Learned:** Check an update on top of real data, and in the place the app is used.
+- **Stuck on:** Nothing open.
+- **Next:** Week 3 spec. Still no backup: the phone holds the only copy.

@@ -56,14 +56,14 @@ Changing a saved note's photo, moving a note to another trip, restoring deleted 
 
 Checked on iPhone in airplane mode unless noted.
 
-- [ ] After the update, my week 1 notes, photos and draft are still there
+- [x] After the update, my week 1 notes, photos and draft are still there
 - [x] I can save a note with a site and see the site on it
 - [x] The Site box still has its value after saving, and after closing and reopening the app
 - [x] Starting a new trip to replace an earlier one clears the Site box
 - [x] I can change a note's text and site, and the change is still there after reopening
 - [x] Cancelling an edit, or closing the app during one, leaves the note as it was
 - [x] An edit cannot leave a note with no text and no photo
-- [ ] If I delete a note and confirm, it stays gone after reopening
-- [ ] If I cancel a delete, the note stays
-- [ ] If saving an edit or a delete fails, the note is unchanged and I see a message (automated test)
-- [ ] A download that mixes old and new files is refused, and the old version keeps working (automated test)
+- [x] If I delete a note and confirm, it stays gone after reopening
+- [x] If I cancel a delete, the note stays
+- [x] If saving an edit or a delete fails, the note is unchanged and I see a message (automated test)
+- [x] A download that mixes old and new files is refused, and the old version keeps working (automated test)
