@@ -89,3 +89,75 @@ test('a note saved before week 2 shows without a site', async () => {
   assert.match(await page.textContent('#notes'), /week 1 note/);
   assert.equal(await page.locator('#notes strong').count(), 0);
 });
+
+async function saveNote(text, site) {
+  await page.fill('#site', site);
+  await page.fill('#note', text);
+  await tap('#save');
+}
+const notes = () => page.evaluate(() => journal.allNotes().then((all) =>
+  all.map(({ photo, ...rest }) => ({ ...rest, hasPhoto: Boolean(photo) }))));
+const click = async (name) => { await page.getByRole('button', { name, exact: true }).click(); await idle(); };
+const editBox = (name) => page.locator('#notes li').getByLabel(name);
+
+test('an edit changes text and site, keeps time and photo, and survives reopening', async () => {
+  await tap('#start');
+  await addPhoto();
+  await saveNote('level', '14');
+  const [before] = await notes();
+  await click('Edit');
+  await editBox('Site').fill('15');
+  await editBox('Note').fill('sloped');
+  await click('Save changes');
+  await open();
+  const [after] = await notes();
+  const { updatedAt, ...rest } = after;
+  assert.deepEqual(rest, { ...before, text: 'sloped', site: '15' });
+  assert.ok(updatedAt >= before.createdAt);
+});
+
+test('cancelling or closing during an edit leaves the note as it was', async () => {
+  await tap('#start');
+  await saveNote('level', '14');
+  const before = await notes();
+  await click('Edit');
+  await editBox('Note').fill('changed');
+  await click('Cancel');
+  await click('Edit');
+  await editBox('Note').fill('changed again');
+  await open();
+  assert.deepEqual(await notes(), before);
+});
+
+test('an edit cannot empty a note that has no photo', async () => {
+  await tap('#start');
+  await saveNote('level', '14');
+  const before = await notes();
+  await click('Edit');
+  await editBox('Note').fill('  ');
+  await click('Save changes');
+  assert.match(await page.textContent('#notes'), /needs text or a photo/);
+  assert.deepEqual(await notes(), before);
+});
+
+test('a failed edit leaves the note unchanged and says so', async () => {
+  await tap('#start');
+  await saveNote('level', '14');
+  const before = await notes();
+  await click('Edit');
+  await editBox('Note').fill('sloped');
+  await page.evaluate(() => { IDBObjectStore.prototype.put = () => { throw new Error('full'); }; });
+  await click('Save changes');
+  assert.match(await page.textContent('#notes'), /not saved/);
+  assert.equal(await editBox('Note').inputValue(), 'sloped');
+  assert.deepEqual(await notes(), before);
+});
+
+test('saving a new note does not discard an open edit', async () => {
+  await tap('#start');
+  await saveNote('first', '14');
+  await click('Edit');
+  await editBox('Note').fill('half typed');
+  await saveNote('second', '14');
+  assert.equal(await editBox('Note').inputValue(), 'half typed');
+});

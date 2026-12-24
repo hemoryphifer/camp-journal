@@ -3,7 +3,7 @@
 ## Where I am now
  
 - **Stage:** Week 1 done, checked from the iPhone Home Screen; failed save by automated test only. Week 2 site field done (version 7).
-- **Next step:** Decide on the mixed-files fix, then build editing.
+- **Next step:** Test editing on iPhone, then build delete.
 
 ## Plan
  
@@ -146,3 +146,10 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 - **Learned:** Test where the app will actually be used.
 - **Stuck on:** Nothing open.
 - **Next:** Decide on the mixed-files fix, then editing.
+
+### 2026-12-24, editing
+
+- **Did:** Version 8, the mixed-files fix, worked on iPhone. Claude wrote note editing.
+- **Learned:** An update should be used only when all its files belong together.
+- **Stuck on:** Nothing open.
+- **Next:** Test editing on iPhone.
