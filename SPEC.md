@@ -56,14 +56,65 @@ Changing a saved note's photo, moving a note to another trip, restoring deleted 
 
 Checked on iPhone in airplane mode unless noted.
 
-- [ ] After the update, my week 1 notes, photos and draft are still there
+- [x] After the update, my week 1 notes, photos and draft are still there
 - [x] I can save a note with a site and see the site on it
 - [x] The Site box still has its value after saving, and after closing and reopening the app
 - [x] Starting a new trip to replace an earlier one clears the Site box
 - [x] I can change a note's text and site, and the change is still there after reopening
 - [x] Cancelling an edit, or closing the app during one, leaves the note as it was
 - [x] An edit cannot leave a note with no text and no photo
-- [ ] If I delete a note and confirm, it stays gone after reopening
-- [ ] If I cancel a delete, the note stays
-- [ ] If saving an edit or a delete fails, the note is unchanged and I see a message (automated test)
-- [ ] A download that mixes old and new files is refused, and the old version keeps working (automated test)
+- [x] If I delete a note and confirm, it stays gone after reopening
+- [x] If I cancel a delete, the note stays
+- [x] If saving an edit or a delete fails, the note is unchanged and I see a message (automated test)
+- [x] A download that mixes old and new files is refused, and the old version keeps working (automated test)
+
+# Week 3 spec: export and back up notes
+
+**Problem:** The phone holds the only copy. Losing it, or deleting the Home Screen app, loses every note.
+
+**Goal:** Copy notes and photos off the phone whenever the app is open with a signal, without getting in the way of offline use.
+
+## Slice 1: export to a file
+
+- An Export button makes one readable file with every note's date, site, text and photo, and opens the iPhone share sheet, where I can save it to iCloud Drive
+- The screen shows when I last exported and how many notes changed since
+- Works with no signal, and for testers too
+- Deleted notes are not in the file. Loading a file back into the app is out of scope
+
+## Slice 2: cloud backup, for my phone only
+
+Testers use the app without it.
+
+- One-way backup, phone to Cloudflare: notes in a D1 database, photos in R2 storage
+- Only my phone can use it: a long random backup key, entered once in the app and saved as a secret in Cloudflare, never in the repo
+- Backup runs while the app is open: at launch, after a save, edit or delete, and when the signal returns
+- The screen shows how many notes are not backed up yet, and any backup failure
+- Sending the same note twice does not create a copy
+- An edit updates the backed-up note. A delete erases its text, site and photo there too
+- Existing notes are included in the first backup
+- Saving, editing and deleting work the same with no signal or no key
+
+## Out of scope for week 3
+
+Restoring from the backup, two-way sync, a second device, accounts, end-to-end encryption (Cloudflare and my Cloudflare account can read the backup), Background Sync, and trip screens and search (after backup works).
+
+## Done when
+
+Checked on iPhone unless noted.
+
+Slice 1:
+
+- [ ] In airplane mode, I can export and save the file through the share sheet
+- [ ] The file opens in the Files app and shows every note with its site, text and photo
+- [ ] Cancelling the share sheet does not count as an export
+- [ ] A failed export shows a message and changes no notes (automated test)
+
+Slice 2:
+
+- [ ] Notes saved in airplane mode are backed up after I turn the signal on and open the app
+- [ ] The count of notes not backed up reaches zero, and the notes and photos are visible in the Cloudflare dashboard
+- [ ] With the signal off, the app saves as before and shows what is waiting
+- [ ] An edit and a delete both reach the backup
+- [ ] A request without the right key is refused (automated test)
+- [ ] An interrupted or repeated backup leaves one complete copy of each note (automated test)
+- [ ] A failed backup keeps the note on the phone and shows a message (automated test)

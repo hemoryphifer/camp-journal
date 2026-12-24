@@ -84,6 +84,8 @@ self.journal = {
   setDraftPhoto: (photo) => withStore('drafts', 'readwrite', (s) => s.put(photo, 'photo')),
   removeDraftPhoto: () => withStore('drafts', 'readwrite', (s) => s.delete('photo')),
   draftPhoto: () => withStore('drafts', 'readonly', (s) => s.get('photo')),
+  // Includes deleted records, for counting what changed since an export.
+  everyNote: () => withStore('notes', 'readonly', (s) => s.getAll()),
   // All trips, newest first.
   async allNotes() {
     const notes = await withStore('notes', 'readonly', (s) => s.getAll());

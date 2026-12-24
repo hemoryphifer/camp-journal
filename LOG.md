@@ -2,16 +2,16 @@
  
 ## Where I am now
  
-- **Stage:** Week 1 done, checked from the iPhone Home Screen; failed save by automated test only. Week 2 site field done (version 7).
-- **Next step:** Test delete on iPhone to finish week 2.
+- **Stage:** Weeks 1 and 2 done (version 10), checked from the iPhone Home Screen. Failure and update cases are checked by automated tests.
+- **Next step:** Test export on iPhone.
 
 ## Plan
  
 | Week | Learn | Build | Status |
 |---|---|---|---|
 | 1 | Agent workflow: plan, execute, review | Quick note screen, saving on the phone, offline test on iPhone | Done |
-| 2 | Spec-driven development | Site field, edit and delete, data model ready for sync | Spec approved |
-| 3 | Context and delegation | Sync, then trips and search | Not started |
+| 2 | Spec-driven development | Site field, edit and delete, data model ready for sync | Done |
+| 3 | Context and delegation | Export, cloud backup, then trips and search | Spec drafted |
 | 4 | Verification: tests, code review, CI | Tests for lost connections, repeat syncs, failed uploads | Not started |
 | 5 | Evals | AI note tidy-up and "next time, bring" list | Not started |
 | Before 6 | Designing for real use | Design and usability pass | Not started |
@@ -48,6 +48,8 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 | 2026-12-24 | Merge week 1 into `main` and deploy from `main` | `main` should hold the working app before new work starts |
 | 2026-12-24 | Week 2 adds a site field, then editing, then deleting | Finding notes about one site matters most, and mistakes need fixing |
 | 2026-12-24 | Deleting erases the content and keeps a hidden record | Sync needs to know it was deleted, without holding on to the photo |
+| 2026-12-24 | Export to a file first, then cloud backup | Export protects notes soonest; cloud backup removes the need to remember |
+| 2026-12-24 | Testers get no cloud backup | They don't need it, and it would put their data in my storage |
 
 ## Curriculum changes
  
@@ -62,6 +64,7 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 | 2026-12-24 | Start week 2 without a real-use trial first | My choice |
 | 2026-12-24 | Week 2 grows from the data model alone to include edit and delete | Sync in week 3 depends on how they are recorded |
 | 2026-12-24 | Add a design and usability pass before week 6 | Design once the features are settled, before using it on a trip |
+| 2026-12-24 | Week 3 starts with export before sync | My choice after comparing the two |
 
 ## Session log
  
@@ -160,3 +163,17 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 - **Learned:** A deleted note needs a record that it was deleted, so sync doesn't bring it back.
 - **Stuck on:** Nothing open.
 - **Next:** Test delete on iPhone. For the design pass: large photos make the list slow to scroll.
+
+### 2026-12-24, week 2 done
+
+- **Did:** Delete and the remaining week 2 checks passed on iPhone.
+- **Learned:** Check an update on top of real data, and in the place the app is used.
+- **Stuck on:** Nothing open.
+- **Next:** Week 3 spec. Still no backup: the phone holds the only copy.
+
+### 2026-12-24, export
+
+- **Did:** Compared cloud backup, Supabase and export. Claude wrote the export button.
+- **Learned:** A web app can't write to iCloud on its own, so saving there goes through the share sheet.
+- **Stuck on:** Nothing open.
+- **Next:** Check on iPhone that the share sheet accepts the file and the file opens in Files.
