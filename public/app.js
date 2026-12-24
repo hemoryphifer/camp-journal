@@ -33,6 +33,22 @@ if ('serviceWorker' in navigator) {
   status.textContent = 'This browser cannot work offline.';
 }
 
+// The site stays filled in between notes, so it is stored like the draft.
+// Notes saved before week 2 have no site.
+const SITE_KEY = 'camp-journal-site';
+const site = document.getElementById('site');
+
+function storeSite() {
+  try {
+    localStorage.setItem(SITE_KEY, site.value);
+    draftError.textContent = '';
+  } catch {
+    draftError.textContent = 'Site not kept. Check it before you save.';
+  }
+}
+try { site.value = localStorage.getItem(SITE_KEY) ?? ''; } catch { /* starts empty */ }
+site.addEventListener('input', storeSite);
+
 const startButton = document.getElementById('start');
 const saveButton = document.getElementById('save');
 const message = document.getElementById('message');
@@ -64,7 +80,13 @@ async function showNotes() {
     time.textContent = new Date(n.createdAt).toLocaleString([], {
       weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
     });
-    item.append(time, n.text); // text, never HTML
+    item.append(time);
+    if (n.site) {
+      const where = document.createElement('strong');
+      where.textContent = `Site: ${n.site}\n`;
+      item.append(where);
+    }
+    item.append(n.text); // text, never HTML
     if (n.photo) {
       const img = document.createElement('img');
       img.src = photoUrl(n.photo);
@@ -89,8 +111,15 @@ async function run(action, failure) {
 }
 
 startButton.addEventListener('click', () => run(async () => {
-  if (await journal.activeTrip() && !confirm('You already have a trip. Start a new one?')) return;
+  const previous = await journal.activeTrip();
+  if (previous && !confirm('You already have a trip. Start a new one?')) return;
   await journal.addTrip();
+  // A site from the last trip would mislabel new notes. Before the first trip
+  // there is no last one, so anything typed stays.
+  if (previous) {
+    site.value = '';
+    storeSite();
+  }
   message.textContent = 'Trip started.';
 }, 'Could not start the trip. Try again.'));
 
@@ -120,7 +149,7 @@ saveButton.addEventListener('click', () => run(async () => {
     message.textContent = 'Tap Start trip first. Your note is still here.';
     return;
   }
-  await journal.addNote(trip.id, text, draftPhoto);
+  await journal.addNote(trip.id, text, draftPhoto, site.value.trim());
   showPreview();
   // Cleared only after the save succeeded.
   if (note.value === text) {

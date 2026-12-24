@@ -37,7 +37,7 @@ Editing or deleting notes, sync, accounts, search, maps, trip details and AI.
 
 ## In scope
 
-- An optional Site box. It keeps its value after saving and reopening, and clears when a new trip starts
+- An optional Site box. It keeps its value after saving and reopening, and clears when a new trip replaces an earlier one
 - Each saved note shows its site, if it has one
 - Each saved note has an Edit button to change its text and site
 - Each saved note has a Delete button that asks me to confirm
@@ -56,7 +56,7 @@ Checked on iPhone in airplane mode unless noted.
 - [ ] After the update, my week 1 notes, photos and draft are still there
 - [ ] I can save a note with a site and see the site on it
 - [ ] The Site box still has its value after saving, and after closing and reopening the app
-- [ ] Starting a new trip clears the Site box
+- [ ] Starting a new trip to replace an earlier one clears the Site box
 - [ ] I can change a note's text and site, and the change is still there after reopening
 - [ ] Cancelling an edit, or closing the app during one, leaves the note as it was
 - [ ] An edit cannot leave a note with no text and no photo

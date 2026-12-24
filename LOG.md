@@ -3,7 +3,7 @@
 ## Where I am now
  
 - **Stage:** Week 1 done. The full run passed on iPhone; failed save is checked by automated test only.
-- **Next step:** Build and test the site field.
+- **Next step:** Merge the site field and test it on iPhone.
 
 ## Plan
  
