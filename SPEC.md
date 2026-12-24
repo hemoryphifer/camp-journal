@@ -1,0 +1,25 @@
+# Week 1 spec: quick note
+ 
+**Goal:** Save something I notice at a campsite in under 30 seconds, with no signal.
+ 
+## In scope
+ 
+- One screen with a start trip button, a text box, an add photo button and a save button
+- Each note records the time automatically and belongs to the current trip
+- Whatever I type is kept as a draft automatically, before I tap save
+- A list of saved notes, newest first
+- Opens from the iPhone Home Screen in airplane mode
+ 
+## Out of scope for week 1
+ 
+Editing or deleting notes, sync, accounts, search, maps, trip details and AI.
+ 
+## Done when
+ 
+- [ ] In airplane mode, I can start a trip, save a note with a photo and see it in the list
+- [ ] After closing and reopening the app, the note and photo are still there
+- [ ] If I type, close the app without saving and reopen it, my text is still there
+- [ ] Tapping save on an empty note does nothing
+- [ ] If I tap save before starting a trip, I am asked to start one and my text stays
+- [ ] If a save fails, my text stays on screen and I see a message
+ 
