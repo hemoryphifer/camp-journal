@@ -2,14 +2,14 @@
  
 ## Where I am now
  
-- **Stage:** Week 1 spec agreed, repo created. Building has not started.
-- **Next step:** Get a plan from Claude Code and review it.
+- **Stage:** Week 1 plan approved. Step 1 (offline shell) written, not yet deployed or tested on iPhone.
+- **Next step:** Review step 1, connect Cloudflare and run the airplane mode test.
  
 ## Plan
  
 | Week | Learn | Build | Status |
 |---|---|---|---|
-| 1 | Agent workflow: plan, execute, review | Quick note screen, saving on the phone, offline test on iPhone | Not started |
+| 1 | Agent workflow: plan, execute, review | Quick note screen, saving on the phone, offline test on iPhone | In progress |
 | 2 | Spec-driven development | Refine the data model and saving | Not started |
 | 3 | Context and delegation | Sync, then trips and search | Not started |
 | 4 | Verification: tests, code review, CI | Tests for lost connections, repeat syncs, failed uploads | Not started |
@@ -36,6 +36,7 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 | 2026-12-24 | The list shows all trips | Filtering can wait |
 | 2026-12-24 | Show a version number | To tell which deploy the phone is running |
 | 2026-12-24 | Type the site number in the note; no site field yet | Finding notes about one site matters most later; see how this works first |
+| 2026-12-24 | Plain HTML, CSS and JavaScript with IndexedDB and a service worker, on Cloudflare Workers static assets | No build step, readable offline code, and the app gets its own origin |
  
 ## Curriculum changes
  
@@ -64,3 +65,10 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
  
 
 **Camp use, in my words (input for later weeks):** site conditions (space, paving, level, trees), nearby bathrooms, playground and amenities, other sites to consider, to-dos such as buying wood, and second thoughts after a day or two. Later, I most want to find the notes about one site.
+
+### 2026-12-24, step 1
+
+- **Did:** Approved the plan. Claude wrote the offline shell and checked it in desktop Chromium. I skipped the offline prediction and have not reviewed the code yet.
+- **Learned:** To be filled in after review.
+- **Stuck on:** GitHub write access blocked the first push; fixed.
+- **Next:** Review the code, deploy and test on iPhone.
