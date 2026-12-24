@@ -2,8 +2,8 @@
  
 ## Where I am now
  
-- **Stage:** Week 1 plan approved. Step 1 (offline shell) written, not yet deployed or tested on iPhone.
-- **Next step:** Review step 1, connect Cloudflare and run the airplane mode test.
+- **Stage:** Week 1 plan approved. Step 1 passed on iPhone. Step 2 (text draft) written, not yet tested on iPhone.
+- **Next step:** Deploy step 2 and test the draft on iPhone.
  
 ## Plan
  
@@ -76,3 +76,10 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 - **Next:** Review the code, deploy and test on iPhone.
 
 **Cloudflare setup:** Connected `camp-journal` only. Setup had no production branch field, so the first builds ran from `main` and failed. Switched the branch afterward; a new push is needed to start a build.
+
+### 2026-12-24, step 2
+
+- **Did:** Step 1 deployed and passed the iPhone offline test. Chose when to save the draft. Claude wrote the text box and autosave.
+- **Learned:** Saving on every change doesn't depend on the app getting a chance to run something as it closes.
+- **Stuck on:** Nothing yet.
+- **Next:** Test the draft on iPhone, closing right after the last letter.
