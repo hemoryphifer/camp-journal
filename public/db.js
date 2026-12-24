@@ -53,10 +53,10 @@ self.journal = {
   },
   // A photo is { type, bytes }. Saving the note and dropping the draft photo
   // happen in one transaction: both or neither.
-  addNote: (tripId, text, photo) => withTx(['notes', 'drafts'], 'readwrite', (tx) => {
+  addNote: (tripId, text, photo, site) => withTx(['notes', 'drafts'], 'readwrite', (tx) => {
     tx.objectStore('drafts').delete('photo');
     return tx.objectStore('notes').add(
-      { id: crypto.randomUUID(), tripId, createdAt: Date.now(), text, photo });
+      { id: crypto.randomUUID(), tripId, createdAt: Date.now(), text, photo, site });
   }),
   setDraftPhoto: (photo) => withStore('drafts', 'readwrite', (s) => s.put(photo, 'photo')),
   removeDraftPhoto: () => withStore('drafts', 'readwrite', (s) => s.delete('photo')),

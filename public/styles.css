@@ -3,7 +3,7 @@ body {
   margin: 0;
   padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
 }
-textarea {
+input:not([type="file"]), textarea {
   box-sizing: border-box;
   width: 100%;
   margin-top: 0.25rem;

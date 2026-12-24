@@ -30,3 +30,36 @@ Editing or deleting notes, sync, accounts, search, maps, trip details and AI.
 - [x] If I remove an unsaved photo and reopen the app, it stays removed
 - [x] If a save fails, my text stays on screen and I see a message (checked by automated test only)
  
+
+# Week 2 spec: fix mistakes and record the site
+
+**Goal:** Record which site a note is about, and correct or remove a note, with no signal.
+
+## In scope
+
+- An optional Site box. It keeps its value after saving and reopening, and clears when a new trip replaces an earlier one
+- Each saved note shows its site, if it has one
+- Each saved note has an Edit button to change its text and site
+- Each saved note has a Delete button that asks me to confirm
+- An edited note keeps its original time, and the app records when it was edited
+- A deleted note is erased (text, site and photo) and leaves a hidden "deleted" record for later sync
+- Week 1 notes and drafts survive the update
+
+## Out of scope for week 2
+
+Changing a saved note's photo, moving a note to another trip, restoring deleted notes, keeping an unfinished edit after the app closes, search, filtering, sync, export, accounts, maps, trip details and AI.
+
+## Done when
+
+Checked on iPhone in airplane mode unless noted.
+
+- [ ] After the update, my week 1 notes, photos and draft are still there
+- [ ] I can save a note with a site and see the site on it
+- [ ] The Site box still has its value after saving, and after closing and reopening the app
+- [ ] Starting a new trip to replace an earlier one clears the Site box
+- [ ] I can change a note's text and site, and the change is still there after reopening
+- [ ] Cancelling an edit, or closing the app during one, leaves the note as it was
+- [ ] An edit cannot leave a note with no text and no photo
+- [ ] If I delete a note and confirm, it stays gone after reopening
+- [ ] If I cancel a delete, the note stays
+- [ ] If saving an edit or a delete fails, the note is unchanged and I see a message (automated test)
