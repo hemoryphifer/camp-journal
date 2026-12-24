@@ -12,13 +12,18 @@
 <body>
   <main>
     <h1>Camp journal</h1>
+    <button type="button" id="start">Start trip</button>
     <label for="note">Note</label>
     <textarea id="note" rows="6" placeholder="Site 14: level, gravel, two big trees"></textarea>
     <p id="draft-error" role="alert"></p>
+    <button type="button" id="save">Save</button>
+    <p id="message" role="status"></p>
+    <ul id="notes"></ul>
     <p id="status">Getting ready for offline use…</p>
   </main>
   <footer>Version <span id="version">?</span></footer>
   <script src="version.js"></script>
+  <script src="db.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

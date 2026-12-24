@@ -5,7 +5,7 @@ const CACHE = PREFIX + self.APP_VERSION;
 // './' and not 'index.html': the host redirects index.html to '/', and Safari
 // rejects a redirected response for a page load.
 const FILES = [
-  './', 'styles.css', 'version.js', 'app.js',
+  './', 'styles.css', 'version.js', 'db.js', 'app.js',
   'manifest.webmanifest', 'icon-180.png', 'icon-512.png',
 ];
 

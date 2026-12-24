@@ -2,8 +2,8 @@
  
 ## Where I am now
  
-- **Stage:** Week 1 plan approved. Step 1 passed on iPhone. Step 2 (text draft) written, not yet tested on iPhone.
-- **Next step:** Deploy step 2 and test the draft on iPhone.
+- **Stage:** Week 1 plan approved. Steps 1 and 2 passed on iPhone. Step 3 (trips, notes, list) written, not yet tested on iPhone.
+- **Next step:** Deploy step 3 and test it on iPhone.
  
 ## Plan
  
@@ -39,6 +39,8 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 | 2026-12-24 | Plain HTML, CSS and JavaScript with IndexedDB and a service worker, on Cloudflare Workers static assets | No build step, readable offline code, and the app gets its own origin |
  
 | 2026-12-24 | Cloudflare deploys from `claude/happy-hawking-a1h7k3`, with preview builds off | One stable address for the phone without merging unreviewed code into `main` |
+| 2026-12-24 | A trip is `id` and `startedAt`; a note is `id`, `tripId`, `createdAt` and `text` | Only what week 1 needs or would be painful to add later |
+| 2026-12-24 | The newest trip is the active one | No end button, so a separate marker could only fall out of step |
 
 ## Curriculum changes
  
@@ -83,3 +85,10 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 - **Learned:** Saving on every change doesn't depend on the app getting a chance to run something as it closes.
 - **Stuck on:** Nothing yet.
 - **Next:** Test the draft on iPhone, closing right after the last letter.
+
+### 2026-12-24, step 3
+
+- **Did:** Draft test passed on iPhone. Worked on the data fields, then Claude showed an answer and wrote step 3.
+- **Learned:** Each note needs its own ID.
+- **Stuck on:** Listing the other fields a note needs.
+- **Next:** Test step 3 on iPhone and review how a save works in `app.js` and `db.js`.
