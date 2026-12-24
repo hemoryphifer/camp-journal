@@ -2,14 +2,14 @@
  
 ## Where I am now
  
-- **Stage:** Week 1 done. The full run passed on iPhone; failed save is checked by automated test only.
-- **Next step:** Merge the site field and test it on iPhone.
+- **Stage:** Week 1 built. Its iPhone checks ran in Safari, not from the Home Screen, so it is not yet done. Week 2 site field is deployed (version 7) and shows on notes.
+- **Next step:** Rerun the week 1 checks from the Home Screen icon.
 
 ## Plan
  
 | Week | Learn | Build | Status |
 |---|---|---|---|
-| 1 | Agent workflow: plan, execute, review | Quick note screen, saving on the phone, offline test on iPhone | Done |
+| 1 | Agent workflow: plan, execute, review | Quick note screen, saving on the phone, offline test on iPhone | Home Screen check pending |
 | 2 | Spec-driven development | Site field, edit and delete, data model ready for sync | Spec approved |
 | 3 | Context and delegation | Sync, then trips and search | Not started |
 | 4 | Verification: tests, code review, CI | Tests for lost connections, repeat syncs, failed uploads | Not started |
@@ -132,3 +132,10 @@ Pace: about 4 to 5 hours a week (unconfirmed estimate).
 - **Learned:** Safari and the Home Screen app keep separate data.
 - **Stuck on:** Not reproduced in desktop Chromium. Suspected cause, unconfirmed: the phone cached new and old files together.
 - **Next:** Deploy version 7, which downloads every file again, and retest from the Home Screen.
+
+### 2026-12-24, correction
+
+- **Did:** Found that the earlier iPhone tests ran in Safari. Version 7 shows the site on notes.
+- **Learned:** A Safari pass does not show the Home Screen app works. They keep separate data.
+- **Stuck on:** Nothing open.
+- **Next:** Rerun the week 1 checks and the site field checks from the Home Screen icon.
